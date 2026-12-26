@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>奶蛙池塘 · 离线试玩</title>
+<style>
+:root{font:16px/1.45 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#123f41;background:#bef0fb;--pet:clamp(154px,min(24vw,32dvh),232px)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;user-select:none}
+main{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#a4e0ff,#edffef 50%,#7fded0)}
+#sky{position:absolute;inset:0;pointer-events:none}
+#sky>svg{width:100%;height:100%;display:block}
+header{position:absolute;display:flex;align-items:center;justify-content:space-between;left:4%;right:4%;top:4%;z-index:1}
+h1{display:flex;align-items:center;gap:9px;font-size:clamp(19px,3.1vw,32px);font-weight:850;letter-spacing:-.045em;margin:0}
+.mark{width:1.6em;height:1.5em;transform:rotate(-7deg)}
+nav{display:flex;gap:9px}
+button{font:inherit;color:inherit;cursor:pointer}
+nav button{border-radius:99px;border:1.8px solid;padding:.56em 1.05em;box-shadow:0 3px #123f41;background:#fffef6;font-weight:680;font-size:14px}
+nav button:last-child{background:#ffda59}
+nav button:active{translate:0 2px;box-shadow:0 1px #123f41}
+#drag{position:absolute;left:50%;top:64%;width:var(--pet);aspect-ratio:192/208;cursor:grab;touch-action:none;transform:translate(-50%,-100%)}
+#hit,#avatar,#frog{width:100%;height:100%}
+#avatar{position:relative;display:flex}
+#frog{background-size:800% 1100%;background-repeat:no-repeat;position:relative;pointer-events:none}
+#raft{position:absolute;pointer-events:none;top:98%;left:50%;width:min(240%,86vw);height:auto;transform:translate(-50%,-42%)}
+.tip{display:flex;flex-direction:column;align-items:center;position:absolute;bottom:5.7%;left:50%;width:96%;transform:translateX(-50%);pointer-events:none;text-align:center;gap:14px}
+.tip strong{background:#fffef6;padding:12px 21px;border-radius:24px;border:2px solid;box-shadow:0 4px #124341;font-size:clamp(12px,1.65vw,16px)}
+.tip span{font-size:13px;font-weight:510;color:#134342}
+@media(max-width:520px){
+  header{flex-wrap:wrap;justify-content:center;gap:10px;top:3%}
+  h1{width:100%;justify-content:center;font-size:23px}
+  :root{--pet:min(44vw,24dvh)}
+  nav button{font-size:12px}
+  #sky>svg{width:145%;margin-left:-22%}
+  .tip span{font-size:12px;width:90%}
+  .tip strong{padding:10px 12px}
+}
+@media(max-height:495px){.tip{gap:7px;bottom:4%}.tip strong{box-shadow:none;padding:5px 12px}.tip span{font-size:10px}:root{--pet:31dvh}nav button{font-size:12px}}
+@media(max-width:680px){
+body:has([data-naifrog-board]) header,body:has([data-naifrog-board]) .tip{visibility:hidden}
+body:has([data-naifrog-board]) #drag{top:76%!important;--pet:min(38vw,18dvh)}
+}
+</style>
+</head>
+<body>
+<main data-naiwa-fixture>
+<div id="sky" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="far" x2="0" y2="1"><stop stop-color="#8bd6b8"/><stop offset="1" stop-color="#b4e8b0"/></linearGradient>
+ <linearGradient id="close" x2="0" y2="1"><stop stop-color="#74c98a"/><stop offset="1" stop-color="#4eaf86"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#afeee1"/><stop offset=".36" stop-color="#86e2d4"/><stop offset="1" stop-color="#67cfc8"/></linearGradient>
+ <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#b5eb6d"/><stop offset="1" stop-color="#62be74"/></linearGradient>
+ <path id="cloud" d="M1 54c-3-17 13-31 37-29 11-37 75-32 82 8 17-8 38 2 42 12 11-3 27 3 29 11-61 9-144 10-190-2Z"/>
+ <g id="lotus"><path fill="#389c7c" d="M-94 12c5 22 164 25 183 3l2-11-195 1Z"/><path fill="url(#leaf)" d="M-108 2c0-14 22-24 66-27L-7 0l-11-26c59-3 113 8 113 28C95 34-108 32-108 2Z"/><path fill="none" stroke="#55b374" stroke-width="2" stroke-linecap="round" d="M-6 2 28-15M-6 2l65 10M-6 2l-26 15M-7 2l-69 4"/></g>
+ <g id="flower"><path fill="#fe8994" d="M0 3Q-28-21-22-44 2-40 4-8 11-48 31-49 33-18 0 3Z"/><path fill="#ffb3bb" d="M0 3Q-31-3-42-27-12-27 0-9q12-25 43-20C40-13 23 4 0 3Z"/><path fill="#ffe0d5" d="M0 2Q-27-23 0-54 24-24 0 2Z"/><path fill="#ff8793" d="M-2 3Q-37 9-48-15-14-14-2 3M1 4Q26-17 47-13 35 9 1 4Z"/><ellipse cx="0" cy="1" rx="13" ry="6" fill="#ffc857"/></g>
+ <g id="sparkle" fill="#fcfff3"><path d="M0-13Q1-1 11 0 1 0 0 13-1 1-11 0-1-1 0-13Z"/></g>
+ <g id="reed"><path d="M0 0q2-67 3-110" fill="none" stroke="#449669" stroke-width="6"/><path d="M1 0Q-45-55-29-88 1-51 1 0" fill="#54a76c"/><path d="M3 0q1-69 39-93Q43-42 3 0Z" fill="#84c863"/><rect x="-6" y="-164" width="19" height="66" rx="10" fill="#b87544"/><path d="M.5-151v14" fill="none" stroke="#e0a06a" stroke-width="4" stroke-linecap="round"/></g>
+</defs>
+<g fill="white"><use href="#cloud" transform="translate(190 156) scale(1.25 1.1)" opacity=".83"/><use href="#cloud" transform="translate(959 207) scale(1.47 1.00)" opacity=".86"/><use href="#cloud" transform="translate(1190 108) scale(.65 .57)" opacity=".66"/><use href="#cloud" transform="translate(428 280) scale(.67 .46)" opacity=".62"/><use href="#cloud" transform="translate(-50 305) scale(1 .6)" opacity=".8"/></g>
+<g id="banks"><path fill="#9ddfd0" d="M0 464Q90 244 281 364T579 423Q654 379 751 421T1058 381Q1244 244 1440 380V501H0Z"/>
+<path fill="url(#far)" d="M0 360q176-70 320 25 154 113 424 60 216-48 316-57 149-8 380-67v171H0Z"/>
+<path fill="#b9e88c" d="M0 408q127-90 309 17t555 29q199-73 576-20v61H0Z"/>
+<path fill="url(#close)" d="M0 370q49-1 64 41c10-13 25-17 48-10 38-52 113-42 130 12 27-12 63-11 85 14 12-14 52-20 68 9 28-7 42-3 54 13 20-7 48-6 66 15l-29 23H0ZM1440 342q-43 4-66 38c-25-16-65-10-75 22-28-39-88-38-127 14-27-18-61-7-75 16-17-16-54-6-73 12-26-5-54 5-71 24h487Z"/>
+<path fill="#86d178" d="M0 408q48-12 96 38 25-44 86 3c26-44 86-27 93 7 48-23 123 3 150 13H0Zm1440-13c-51-4-74 4-111 35-7-14-41-15-55 7-36-19-101-8-115 16-58-14-123 1-145 15h426Z"/>
+</g><path fill="url(#water)" d="M0 462q259-2 483-1t377-2q282 6 580-2v443H0Z"/>
+<path fill="#fcffce" opacity=".83" d="M0 459q412 1 717-2t723-2v6q-610-3-928 3H0Z"/>
+<g fill="#65caba" opacity=".47"><path d="M0 466q235 12 474 0-42 12-104 12l32 6-188 8 39 7-253 21Z"/><path d="M1440 465h-327l23 6-98 7 205 2-34 8 179 10-72 8 124 10Z"/></g>
+<g fill="none" stroke-linecap="round" stroke-width="4" stroke="#e2fff9" opacity=".84">
+ <path d="M39 524h170m51-7h40m69-20h75m520-14h29m64 19h201m83 11h88M115 655h159m-23 13h32M32 750h48m85 17h97m27 0h21m-9 41h70m-92 21h41M1234 660h88m-14 13h74m-229 69h48m-12 80h101m-206-31h57M592 488h29M838 703h91m-446 2h45"/>
+</g>
+<g opacity=".8" fill="none" stroke="#389f9c" stroke-width="3.5" stroke-linecap="round"><path d="M354 553h47M1017 534h53m-47 165h96M173 706h29m-76 86h57M1368 751h103M957 819h61"/></g>
+<use href="#lotus" transform="translate(194 574) scale(.69)"/><use href="#lotus" transform="translate(304 613) scale(.4)"/>
+<use href="#lotus" transform="translate(1200 571) scale(.75)"/><use href="#flower" transform="translate(1215 568) scale(.8)"/>
+<use href="#lotus" transform="translate(1104 602) scale(.34)"/>
+<use href="#lotus" transform="translate(1230 735) scale(.91)"/><use href="#lotus" transform="translate(1360 718) scale(.54)"/>
+<use href="#lotus" transform="translate(199 754) scale(.87)"/><use href="#flower" transform="translate(172 752) scale(.88)"/>
+<use href="#sparkle" transform="translate(313 530)"/><use href="#sparkle" transform="translate(996 580) scale(.8)"/><use href="#sparkle" transform="translate(1055 684)"/><use href="#sparkle" transform="translate(405 691) scale(.8)"/><use href="#sparkle" transform="translate(240 827) scale(.7)"/><use href="#sparkle" transform="translate(1275 662) scale(.74)"/>
+<g><use href="#reed" transform="translate(45 583) rotate(-9)"/><use href="#reed" transform="translate(79 596) rotate(11) scale(.81)"/><use href="#lotus" transform="translate(1 590) scale(1.27)"/><use href="#reed" transform="translate(1397 566) rotate(-10) scale(.86)"/><use href="#reed" transform="translate(1419 570) rotate(12)"/><use href="#lotus" transform="translate(1443 576) scale(1.13)"/></g>
+</svg>
+</div>
+
+<header><h1><svg class="mark" aria-hidden="true" viewBox="0 0 60 52"><path d="M3 29Q3 10 22 10q9-4 17 0C51 10 58 19 57 31 56 44 47 49 30 49S3 44 3 29Z" fill="#ffda57" stroke="#123e3e" stroke-width="2.8"/><ellipse cx="17" cy="15" rx="10.4" ry="11.5" fill="#b4df83" stroke="#123e3e" stroke-width="2.8"/><ellipse cx="42" cy="15" rx="10.4" ry="11.5" fill="#b4df83" stroke="#123e3e" stroke-width="2.8"/><g fill="#123e3e"><circle cx="18" cy="15" r="5.3"/><circle cx="43" cy="15" r="5.3"/></g><g fill="#fff"><circle cx="16.5" cy="12.8" r="1.4"/><circle cx="41.5" cy="12.8" r="1.4"/></g><path d="M21 33q8 4 17 0" stroke="#123e3e" fill="none" stroke-linecap="round" stroke-width="2.5"/></svg>奶蛙池塘</h1>
+<nav><input id="file" type="file" accept="image/png,image/webp" hidden>
+<button id="reset" type="button">回到中央</button><button id="load" type="button">选本地图集</button></nav>
+</header>
+<div id="drag">
+<svg id="raft" viewBox="0 0 540 168" aria-hidden="true">
+ <defs><linearGradient id="topLeaf" x1="0" x2=".23" y1="0" y2="1"><stop offset="0" stop-color="#c5f474"/><stop offset=".6" stop-color="#9de354"/><stop offset="1" stop-color="#7ace53"/></linearGradient><linearGradient id="rim" x2="0" y2="1"><stop stop-color="#55b856"/><stop offset="1" stop-color="#369f5f"/></linearGradient></defs>
+ <g fill="none" stroke-linecap="round"><ellipse cx="272" cy="89" rx="259" ry="67" stroke="#d6fff1" stroke-width="3" stroke-dasharray="330 38 21 97 248 20 162 114"/><ellipse cx="270" cy="91" rx="233" ry="56" stroke="#5bc8b3" stroke-width="5"/></g>
+ <ellipse cx="270" cy="91" rx="212" ry="51" fill="#3cac9a" opacity=".5"/>
+ <path d="M47 74c7-32 101-48 179-48l72 10 156 13 38 23v16c-2 27-101 49-219 49C142 137 49 117 47 89Z" fill="url(#rim)"/>
+ <path d="M47 74C43 35 199 12 327 24L283 65 397 34C539 60 529 114 321 123 186 130 48 109 47 74Z" fill="url(#topLeaf)" stroke="#5db156" stroke-width="2.2"/>
+ <path d="M54 66q28-40 258-41M411 40q68 16 72 31" fill="none" stroke="#dcf597" stroke-width="4" stroke-linecap="round"/>
+ <path d="M283 65 104 56M283 65 136 92M283 65l-8 45M283 65l101 38M283 65l159 7" stroke="#62b84e" stroke-opacity=".62" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+ <path d="m286 67 105-27 6-6-114 31Z" fill="#53ab4c"/>
+ <g opacity=".86"><ellipse cx="130" cy="70" rx="14" ry="6" fill="#59b975"/><ellipse cx="130" cy="68" rx="12" ry="5" fill="#d1ffef"/><ellipse cx="125" cy="66" rx="6" ry="2" fill="#fff"/><ellipse cx="151" cy="74" rx="5" ry="2.6" fill="#d2fff4"/><ellipse cx="400" cy="87" rx="8.5" ry="3.6" fill="#cff9ee"/></g>
+ </svg>
+<div id="hit" data-avatar-overlay-hit-region="mascot">
+<div id="avatar" data-avatar-mascot="true">
+<div id="frog" data-codex-pet-id="custom:naifrog" data-codex-pet-state="idle" aria-label="奶蛙"></div>
+</div></div></div>
+<div class="tip"><strong>点头挥手　戳肚子笑　拖草莓投喂　点荷叶开玩</strong><span role="status" id="msg">离线试玩 · 用情绪帧代演基础动作。可选择自己的 V2 图集，全程留在本机。</span></div>
+</main>
+<script>
+// The fixture is local only. No privileged host APIs or network access.
+(async function(){
+  'use strict';
+  const by = (s)=>document.getElementById(s);
+  const drag=by('drag'), frog=by('frog'), file=by('file');
+  let press=null, frame=0, idleTimer, custom=false;
+  function sprite(r,c){
+    frog.style.backgroundPosition=(100*c/7)+'% '+10*r+'%';
+  }
+  function idle(){
+    clearTimeout(idleTimer);
+    frog.dataset.codexPetState='idle';sprite(0,0);
+    if(custom&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      idleTimer=setInterval(()=>{frame=(frame+1)%6;sprite(0,frame)},550);
+    }
+  }
+  function reset(){
+    press=null;drag.style.left='50%';drag.style.top='64%';idle()
+  }
+  // Use only the nine new strips as stand-ins in this sample host. A user
+  // can replace them with a V2 sheet through the file picker.
+  const paint=new Image();
+  paint.src='/* @moods */';
+  await paint.decode();
+  const sheet=document.createElement('canvas');sheet.width=1536;sheet.height=2288;
+  const ctx=sheet.getContext('2d');
+  const rows=[
+    [60,63,64,65,63,60,60],
+    [60,61,62,63,64,65,63,60],
+    [60,63,64,65,63,62,61,60],
+    [60,61,62,65],[60,61,62,73,65],
+    [30,31,32,33,34,33,34,35],
+    [70,71,72,71,70,71],[40,41,40,41,40,41],
+    [30,31,32,34,35,30],
+    [60,71,72,70,63,64,65,70],[70,71,72,60,31,32,35,60]
+  ];
+  rows.forEach((row,r)=>row.forEach((key,c)=>{
+    ctx.drawImage(paint,key%10*192,Math.floor(key/10)*208,192,208,c*192,r*208,192,208)
+  }));
+  frog.style.backgroundImage='url('+sheet.toDataURL('image/png')+')';
+  addEventListener('resize',()=>{if(!press)reset()});
+  by('load').onclick=()=>file.click();
+  by('reset').onclick=reset;
+  file.onchange=async()=>{
+    const chosen=file.files?.[0];file.value='';if(!chosen)return;
+    if(!['image/png','image/webp'].includes(chosen.type)||chosen.size>20*1024*1024){
+      by('msg').textContent='请选择 20 MiB 以内的 PNG 或 WebP 文件。';return
+    }
+    const url=URL.createObjectURL(chosen);
+    try{
+      const img=new Image();img.src=url;
+      await img.decode();
+      if(img.naturalWidth!==1536||img.naturalHeight!==2288)throw Error();
+      ctx.clearRect(0,0,sheet.width,sheet.height);ctx.drawImage(img,0,0);
+      frog.style.backgroundImage='url('+sheet.toDataURL('image/png')+')';
+      custom=true;idle();
+      by('msg').textContent='已加载本机图集。刷新页面可恢复示例。'
+    }catch{by('msg').textContent='请选择 1536 × 2288 的 V2 桌宠图集。'}finally{URL.revokeObjectURL(url)}
+  };
+  drag.addEventListener('pointerdown',ev=>{
+    if(ev.button!==0||ev.target.closest('.no-drag'))return;
+    ev.preventDefault();drag.setPointerCapture(ev.pointerId);
+    const rect=drag.getBoundingClientRect();
+    press={x:ev.clientX,y:ev.clientY,left:rect.left+rect.width/2,top:rect.bottom,id:ev.pointerId}
+  });
+  drag.addEventListener('pointermove',ev=>{
+    if(!press||press.id!==ev.pointerId)return;
+    const dx=ev.clientX-press.x,dy=ev.clientY-press.y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;
+    const w=drag.offsetWidth/2;
+    drag.style.left=Math.max(w,Math.min(innerWidth-w,press.left+dx))+'px';
+    drag.style.top=Math.max(drag.offsetHeight+30,Math.min(innerHeight-20,press.top+dy))+'px';
+    clearInterval(idleTimer);
+    frog.dataset.codexPetState=dx<0?'running-left':'running-right';
+    sprite(dx<0?2:1,Math.floor(Math.abs(dx)/15)%8);
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture']){
+    drag.addEventListener(event,()=>{if(press){press=null;idle()}});
+  }
+  reset();
+  /* @mount */;
+})().catch(()=>{document.getElementById('msg').textContent='预览未能启动。请下载完整文件并在本地浏览器中打开。'});
+</script>
+</body>
+</html>

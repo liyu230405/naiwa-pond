@@ -1,0 +1,21 @@
+# Local-only output and test data
+/dist/
+/local/
+/coverage/
+/test-results/
+/node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.log
+*.bak
+*.pem
+*.key
+*.command
+*.local.*
+pet.json
+spritesheet.webp
+spritesheet.png

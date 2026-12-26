@@ -1,0 +1,78 @@
+:host {
+  --ink: #134641;
+  --bright: #ffdb5b;
+  --paper: #fffef6;
+  --jade: #ccf0e4;
+  --rose: #ff8174;
+  --muted: #3c6961;
+  color: var(--ink);
+  font:
+    600 13px/1.35 'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+  isolation: isolate;
+  direction: ltr;
+  letter-spacing: normal;
+  text-align: left;
+}
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: center;
+  color: inherit;
+  font: inherit;
+  touch-action: none;
+}
+button:focus-visible {
+  outline: 2px solid #116da8;
+  outline-offset: 2px;
+}
+button * {
+  pointer-events: none;
+}
+button:not(:disabled):active {
+  translate: 0 1px;
+}
+button:disabled {
+  cursor: default;
+}
+svg {
+  width: 1.4em;
+  height: 1.4em;
+  display: block;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 1.8;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

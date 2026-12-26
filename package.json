@@ -1,0 +1,17 @@
+{
+  "name": "naiwa-pond",
+  "version": "1.0.0",
+  "description": "An unofficial, local-first interactive companion for the Codex pet overlay on macOS.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:liyu230405/naiwa-pond",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "doctor": "node tools/pond.mjs status"
+  }
+}

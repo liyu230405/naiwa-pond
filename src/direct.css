@@ -1,0 +1,296 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 12;
+  overflow: visible;
+  pointer-events: none;
+}
+.pet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: inline-size;
+  --unit: clamp(19px, 21cqw, 29px);
+}
+#headwear,
+#weather,
+#splash,
+#float,
+#stars {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  overflow: visible;
+}
+#headwear {
+  inset: auto;
+  width: 32%;
+  height: 31%;
+  transform: translate(-50%, -78%) rotate(-7deg);
+  z-index: 6;
+  filter: drop-shadow(0 1px 1px #27583031);
+}
+#headwear svg {
+  height: 100%;
+  width: 100%;
+}
+#headwear[data-hat='leaf'] {
+  width: 42%;
+  height: 40%;
+  transform: translate(-50%, -69%) rotate(-10deg);
+}
+#headwear[data-hat='berry'] {
+  width: 26%;
+  height: 25%;
+  transform: translate(-50%, -79%) rotate(9deg);
+}
+.tag {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 4px + var(--hatH, 0px));
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: 0 2px 4px #10282d1a;
+  border: 1.4px solid #123f3b;
+  padding: 5px 10px;
+  border-radius: 16px;
+  z-index: 12;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.tag::after {
+  content: '';
+  position: absolute;
+  background: var(--paper);
+  width: 7px;
+  height: 7px;
+  left: calc(50% - 3px);
+  bottom: -4px;
+  border: solid var(--ink);
+  border-width: 0 1.4px 1.4px 0;
+  transform: rotate(45deg);
+}
+.tag.low {
+  bottom: auto;
+  top: 64%;
+  font-size: 11.5px;
+}
+.tag.low:after {
+  display: none;
+}
+.chip {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 4%;
+  width: var(--unit);
+  aspect-ratio: 1;
+  border: 1.3px solid var(--ink);
+  border-radius: 49%;
+  background: #fffef5fa;
+  box-shadow:
+    0 1.8px 0 var(--ink),
+    0 2px 3px #1237352a;
+  z-index: 10;
+  transition:
+    scale 0.15s,
+    opacity 0.2s;
+  opacity: 0.82;
+}
+.chip svg {
+  width: 83%;
+  height: 83%;
+  stroke-width: 2;
+}
+#fruit {
+  left: 0;
+  cursor: grab;
+}
+#door {
+  right: 0;
+  background: #daffd1;
+}
+#door.active {
+  background: var(--bright);
+  opacity: 1;
+}
+#fruit.drag {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+.chip:hover,
+.chip:focus-visible {
+  scale: 1.14;
+  opacity: 1;
+}
+.pet.near .chip {
+  opacity: 1;
+}
+.pet.resting .chip:not(.active) {
+  opacity: 0.18;
+}
+.pet.resting .chip:hover {
+  opacity: 1;
+}
+.pet.running .chip {
+  opacity: 0;
+  pointer-events: none;
+}
+#palm {
+  position: absolute;
+  left: 23%;
+  top: 16%;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  width: clamp(21px, 25cqw, 39px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.8px dashed #235548;
+  box-shadow: 0 0 0 2px #fff2ae;
+  animation: ring 450ms ease-in-out alternate infinite;
+  z-index: 12;
+  cursor: pointer;
+  background: #fff99142;
+}
+@keyframes ring {
+  to {
+    box-shadow: 0 0 0 5px #fff2ae96;
+  }
+}
+.drop,
+.pop {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+  color: #103f3f;
+  z-index: 9;
+  line-height: 1;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 1px 1px 0 white;
+  will-change: transform, opacity;
+}
+.drop {
+  width: 31%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 2px #092a332b);
+}
+.drop svg,
+.pop svg {
+  width: 100%;
+  height: 100%;
+}
+#weather {
+  overflow: visible;
+}
+#weather svg {
+  position: absolute;
+  left: 4%;
+  top: 5%;
+  width: 21%;
+  height: 20%;
+  filter: drop-shadow(0 1px 1px #20445c29);
+}
+#weather i {
+  position: absolute;
+  display: block;
+  opacity: 0.9;
+}
+#weather.rain i {
+  width: 1.8px;
+  height: 8px;
+  border-radius: 15px;
+  background: #74d2ff;
+  box-shadow: 0 0 1px #126596;
+  animation: drip 900ms linear infinite;
+}
+#weather.night i {
+  width: 3px;
+  height: 3px;
+  background: #fff1ac;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px #f0c246b3;
+  animation: glint 1.8s ease-in-out alternate infinite;
+}
+#weather.sun svg {
+  display: none;
+}
+#weather.sun i {
+  display: none;
+}
+#weather.night svg {
+  color: #233258;
+}
+.pet.feeding:after {
+  position: absolute;
+  content: '';
+  border-radius: 50%;
+  inset: 4% 11%;
+  box-shadow: 0 0 10px 3px #ffec68a6;
+  pointer-events: none;
+}
+#stars {
+  top: auto;
+  height: 18px;
+  bottom: var(--meter-area, -12px);
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+.pet.near #stars {
+  opacity: 1;
+}
+#stars span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border: 1px solid #1b5249;
+  background: #fffef4;
+  padding: 1px 6px;
+  box-shadow: 0 1px 0 #14322a24;
+  border-radius: 12px;
+  color: #164740;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 710;
+}
+@keyframes drip {
+  0% {
+    transform: translate(0, -2px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate(-6px, 37px);
+    opacity: 0;
+  }
+}
+@keyframes glint {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.pet.hideIdle.resting .chip:not(.active) {
+  opacity: 0;
+}
+.pet:not(.hideIdle).resting .chip:not(.active) {
+  opacity: 0.68;
+}
+.pet:not(.hideIdle).resting .chip:hover {
+  opacity: 1;
+}
